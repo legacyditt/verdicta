@@ -48,4 +48,5 @@ Present **one file at a time** (per-file layout): show the complete code first, 
 ## Security & Git Hygiene
 - Never commit `.env`, `.env.local`, API keys, or uploaded court documents inside `backend/storage/`.
 - Keep `verdicta.figcraft` and design assets inside `frontend/design/`.
+- Always develop new features or phases on a dedicated branch (`feat/<topic>`, `fix/<topic>`, `docs/<topic>`) instead of committing directly to `main`; merge to `main` only after tests and lint pass.
 - Write commit messages in Conventional Commits format (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`).
