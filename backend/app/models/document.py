@@ -34,11 +34,8 @@ class DokumenPutusan(Base):
     __tablename__ = "tbl_dokumen_putusan"
 
     id_dokumen: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    id_user: Mapped[int] = mapped_column(
-        ForeignKey("tbl_user.id_user", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
+    # Better Auth owns user accounts and issues string IDs; no FK to legacy tbl_user.
+    id_user: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     # Nullable until AI extraction or manual input populates case metadata.
     nomor_putusan: Mapped[str | None] = mapped_column(String(100), nullable=True, index=True)
     tanggal_putusan: Mapped[date | None] = mapped_column(Date, nullable=True, index=True)

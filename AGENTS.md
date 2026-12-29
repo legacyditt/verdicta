@@ -27,12 +27,13 @@ Provide code, explanations, and verification commands in chat; edit or create pr
 ## Required Structure for Every Implementation Step
 Present **one file at a time** (per-file layout): show the complete code first, then immediately below that file explain its syntax, function, industry best practices, and when to use it. End the step with verification commands.
 1. **Target Path & Code** — exact file path and complete, copy-ready code or CLI commands.
-2. **Penjelasan Sintaks & Fungsi** — explain in **simple, beginner-friendly Indonesian with everyday analogies** (avoid unexplained heavy jargon; if a Python/TypeScript/FastAPI/Next.js term is used, explain what it means in plain words).
+2. **Penjelasan Sintaks & Fungsi** — explain every important block/line in **detailed, simple, beginner-friendly Indonesian using everyday analogies** so the user easily understands the concept (avoid unexplained heavy jargon; if a Python/TypeScript/FastAPI/Next.js term is used, explain what it means in plain words and give a relatable real-life analogy).
 3. **Best Practice Industri** — production standards, security/performance considerations, and common pitfalls.
 4. **Kondisi Kapan Harus Digunakan** — concrete scenarios where this pattern is required vs simpler alternatives.
 5. **Verifikasi** — exact terminal commands at the end of the step (`pytest`, `ruff check`, `alembic upgrade head`, `uvicorn`, `pnpm build`, `pnpm lint`, `docker compose`, `curl`).
 
 ## Code Documentation Standard (Python & TypeScript Industry)
+Every new or updated code file MUST include clear, industry-standard documentation comments directly inside the file.
 
 ### Python (`backend/`) — PEP 257 / Google-Style Docstrings
 - Write docstrings (`"""..."""`) in **English** on public modules, classes, services, repositories, and non-trivial functions using Google style (`Args:`, `Returns:`, `Raises:`).
