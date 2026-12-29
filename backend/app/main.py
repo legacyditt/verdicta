@@ -6,6 +6,7 @@ from app.api.v1.router import api_router
 from app.core.config import settings
 from app.core.exceptions import (
     ConflictError,
+    DomainError,
     ForbiddenError,
     NotFoundError,
     UnauthorizedError,
@@ -38,6 +39,10 @@ def create_app() -> FastAPI:
     @app.exception_handler(ForbiddenError)
     async def forbidden_handler(_: Request, exc: ForbiddenError) -> JSONResponse:
         return JSONResponse(status_code=403, content={"detail": exc.message})
+
+    @app.exception_handler(DomainError)
+    async def domain_error_handler(_: Request, exc: DomainError) -> JSONResponse:
+        return JSONResponse(status_code=400, content={"detail": exc.message})
 
     app.include_router(api_router, prefix="/api/v1")
     return app
